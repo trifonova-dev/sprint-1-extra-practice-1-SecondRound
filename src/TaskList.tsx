@@ -20,7 +20,7 @@ export const TaskList = ({data}: DataType) => {
             <ul>
                 {data.tasks.map(task => {
                     return (
-                        <li key={task.title}>
+                        <li key={task.taskId}>
                             <span>{task.title}</span>
                             <span>{task.isDone}</span>
                         </li>
@@ -30,9 +30,7 @@ export const TaskList = ({data}: DataType) => {
             <ul>
                 {data.students.map((student, index) => {
                     return (
-                        <li key={index}>
-                            <span>{student}</span>
-                        </li>
+                        <li key={index}>{student}</li>
                     )
                 })}
             </ul>
