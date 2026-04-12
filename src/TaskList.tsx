@@ -3,37 +3,36 @@ export type Task = {
     title: string
     isDone: boolean
 }
-
-export type TasklistPropsType = {
+export type TasklistType = {
     title: string
-    tasks: Task []
+    tasks: Task[]
     students: string[]
 }
 
-export const TaskList = ({title, tasks, students}:TasklistPropsType) => {
+export type DataType ={
+    data:TasklistType
+}
+
+export const TaskList = ({data}: DataType) => {
     return (
         <div>
-            <h1>{title}</h1>
-            <ul>
-                {tasks.map(task=>{
-                    return(
-                        <li key={task.taskId}>
-                            <span>{task.taskId}</span>
-                            <span>{task.title}</span>
-                            <span>{task.isDone}</span>
-                        </li>
-                    )
-                })}
-            </ul>
-
-            <ul>
-                {students.map(student=>{
-                    return(
-                        <li key={student}>{student}</li>
-                    )
-                })}
-            </ul>
-
+            <h1>{data.title}</h1>
+            {data.tasks.map(task=>{
+                return(
+                    <li key={task.taskId}>
+                        <span>{task.title}</span>
+                        <span>{task.isDone}</span>
+                    </li>
+                )
+            })}
+            {data.students.map(((student,index)=>{
+                return(
+                    <li key={index}>
+                        <span>{student}</span>
+                    </li>
+                )
+            }))}
         </div>
     );
 };
+

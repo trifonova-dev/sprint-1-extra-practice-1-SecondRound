@@ -1,8 +1,8 @@
 import './App.css';
-import {TaskList} from "./TaskList.tsx";
+import {TaskList, TasklistType} from "./TaskList.tsx";
 
 export const App = () => {
-    const data1 = {
+    const data1: TasklistType = {
         title: "What to do",
         tasks: [
             {taskId: 1, title: "HTML&CSS2", isDone: true},
@@ -56,7 +56,7 @@ export const App = () => {
             'Ralphie Hebert',
         ]
     }
-    const data2 = {
+    const data2: TasklistType = {
         title: "What to learn",
         tasks: [
             {taskId: 1, title: "HTML&CSS", isDone: true},
@@ -119,13 +119,9 @@ export const App = () => {
     return (
         <div className="App">
             <TaskList
-                title={data1.title}
-                tasks={data1.tasks}
-                students={data1.students}/>
+                data={data1}/>
             <TaskList
-                title={data2.title}
-                tasks={data2.tasks}
-                students={data2.students}/>
+                data={data2}/>
         </div>
     );
 }
