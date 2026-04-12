@@ -1,6 +1,7 @@
 import './App.css';
 import {TaskList, TasklistType} from "./TaskList.tsx";
 
+
 export const App = () => {
     const data1: TasklistType = {
         title: "What to do",
@@ -118,10 +119,8 @@ export const App = () => {
 
     return (
         <div className="App">
-            <TaskList
-                data={data1}/>
-            <TaskList
-                data={data2}/>
+            <TaskList data={data1}/>
+            <TaskList data={data2}/>
         </div>
     );
 }
